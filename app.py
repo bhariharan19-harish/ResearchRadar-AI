@@ -88,7 +88,7 @@ if page == "Research Overview":
     )
     c4.metric(
         "Network Citations",
-        int(df["network_citations"].sum())
+        int(df["citation_count"].sum())
     )
 
     st.subheader("Research Papers")
@@ -218,7 +218,7 @@ elif page == "Citation Analysis":
     st.header("📊 Citation Analysis")
 
     top_papers = df.sort_values(
-        "network_citations",
+        "citation_count",
         ascending=False
     ).head(10)
 
@@ -226,7 +226,7 @@ elif page == "Citation Analysis":
 
     fig = px.bar(
         top_papers,
-        x="network_citations",
+        x="citation_count",
         y="title",
         orientation="h",
         title="Top 10 Papers by Network Citations"
