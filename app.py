@@ -13,7 +13,8 @@ st.set_page_config(
     layout="wide"
 )
 
-DB_PATH = "/content/ResearchRadar_AI/research_papers.db"
+import os
+DB_PATH = os.path.join(os.path.dirname(__file__), "research_papers.db")
 
 
 @st.cache_data
